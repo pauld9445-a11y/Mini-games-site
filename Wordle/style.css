@@ -1,0 +1,167 @@
+/* ===== Wordle – adapted to site style ===== */
+
+:root{
+  --bg: #0b1020;                
+  --text: #e7ecef;
+  --muted: #9aa4b2;
+  --card: #10161c;              
+  --stroke: #2a343f;            
+  --btn: #1a73e8;              
+  --btn-hover: #1669c1;
+
+  --correct: #16a34a;
+  --present: #b45309;
+  --absent:  #374151;
+
+  --overlay: rgba(15,17,21,.92);
+  --radius: 16px;
+  --shadow-1: 0 10px 30px rgba(0,0,0,.35);
+}
+
+
+:root[data-theme="dark"]{
+  --bg:#0b1020; --text:#e7ecef; --muted:#9aa4b2;
+  --card:#10161c; --stroke:#2a343f;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background: radial-gradient(1300px 900px at 70% -10%, #18213a, var(--bg));
+}
+
+
+.page{
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:28px;
+  padding:32px 16px;
+}
+.page > h1{
+  margin:0;
+  font-size:clamp(28px,4vw,42px);
+  letter-spacing:.02em;
+}
+
+
+.board-card{
+  background:var(--card);
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-1);
+  padding:22px 22px 28px;
+}
+
+
+
+#board{
+  display:grid;
+  grid-template-columns:repeat(var(--cols,5),64px);
+  grid-template-rows:repeat(var(--rows,6),64px);
+  gap:12px;
+  justify-content:center;
+}
+
+
+#board > *, .cell{
+  width:64px; height:64px;
+  border:2px solid var(--stroke);
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:28px; line-height:1; text-transform:uppercase;
+  letter-spacing:.02em; user-select:none;
+  background:#0f151c; color:var(--text);
+  transition:transform .08s ease, background .2s ease, border-color .2s ease, color .2s ease;
+}
+#board > *.pop{ transform:scale(1.06); }
+
+
+.correct{ background:var(--correct)!important; border-color:var(--correct)!important; color:#fff!important; }
+.present{ background:var(--present)!important; border-color:var(--present)!important; color:#fff!important; }
+.absent { background:var(--absent)!important;  border-color:var(--absent)!important;  color:#9aa4b2!important; }
+
+
+.history{
+  width:min(92vw,560px);
+  background:var(--card);
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-1);
+  padding:18px 20px;
+}
+.history h2{ margin:0 0 10px; font-size:clamp(18px,3vw,24px); }
+#guessHistory{
+  list-style:none; margin:0 0 12px; padding:0;
+  display:flex; flex-wrap:wrap; gap:10px;
+}
+#guessHistory li{
+  padding:6px 10px;
+  border:1px solid var(--stroke);
+  border-radius:10px;
+  background:#0f151c;
+  font-weight:600; letter-spacing:.04em; color:var(--text);
+}
+
+
+#clearHistory{
+  appearance:none; border:none;
+  background:var(--btn); color:#fff;
+  padding:10px 16px; border-radius:10px;
+  font-weight:600; cursor:pointer;
+  transition:background .2s ease, transform .08s ease;
+}
+#clearHistory:hover{ background:var(--btn-hover); }
+#clearHistory:active{ transform:translateY(1px); }
+
+
+.win{
+  position:fixed; inset:0; z-index:1000;
+  display:grid; place-items:center; text-align:center;
+  background:var(--overlay); color:#fff; font-weight:800; font-size:2rem;
+  animation:fadeIn .2s ease forwards;
+}
+.win.lose{ color:#ffd1d1; }
+@keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+
+.win button{
+  margin-top:16px; padding:10px 18px; border:none; border-radius:10px;
+  font-weight:700; cursor:pointer; color:#fff;
+  background:#16a34a; transition:background .2s, transform .08s;
+}
+.win.lose button{ background:#e11d48; }
+.win button:hover{ filter:brightness(.95); }
+.win button:active{ transform:scale(.98); }
+
+
+@media (max-width:560px){
+  #board{
+    grid-template-columns:repeat(var(--cols,5),56px);
+    grid-template-rows:repeat(var(--rows,6),56px);
+    gap:10px;
+  }
+  #board > *, .cell{ width:56px; height:56px; font-size:24px; }
+}
+
+@keyframes w-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px); }
+  30% { transform: translateX(6px); }
+  45% { transform: translateX(-5px); }
+  60% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+  90% { transform: translateX(3px); }
+}
+
+#board.shake,
+.board-card.shake,
+.row.shake,
+#board > .shake {
+  animation: w-shake 300ms ease-in-out;
+  will-change: transform;
+}

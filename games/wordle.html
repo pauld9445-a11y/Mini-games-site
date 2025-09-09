@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wordle — Mini Games Hub</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../Wordle/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="../index.html">Home</a>
+    <a href="tic-tac-toe.html">Tic Tac Toe</a>
+    <a href="timer.html">Timer</a>
+  </nav>
+
+  <main class="page">
+    <h1>Wordle</h1>
+
+    <!-- container your script expects -->
+    <div id="board"></div>
+
+    <!-- history block your script uses -->
+    <section style="margin-top:16px">
+      <h2>History</h2>
+      <ul id="guessHistory"></ul>
+      <button id="clearHistory" type="button">Clear history</button>
+    </section>
+  </main>
+
+  <!-- keep the order stable -->
+<script src="../Wordle/backend.js"></script>
+<script src="../Wordle/script.js"></script>
+<script src="../Wordle/show.js"></script>
+<script src="../Wordle/theme.js"></script>
+</body>
+</html>
